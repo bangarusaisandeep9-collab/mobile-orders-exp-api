@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns:http="http://www.mulesoft.org/schema/mule/http"
+	xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+	<http:listener-config name="HTTP_Listener_config" doc:name="HTTP Listener config" doc:id="3a538edd-b32a-42aa-85bd-0ff6d9fc8932" >
+		<http:listener-connection host="0.0.0.0" port="8081" />
+	</http:listener-config>
+	<flow name="mobile-orders-exp-apiFlow" doc:id="6847e2fd-c33c-48ef-bde4-2a85805d6a61" >
+		<http:listener doc:name="Listener" doc:id="16869b08-a6e8-43a3-ad9d-eee1b7872729" config-ref="HTTP_Listener_config" path="/phones"/>
+		<logger level="INFO" doc:name="Logger" doc:id="74082ef4-be21-4f1c-bb0d-133b289cb0aa" message="---------on------"/>
+		<ee:transform doc:name="Transform Message" doc:id="737bcd09-c899-4f1a-ab4e-2f1219e70fba" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+{
+	"message": "samsung"
+}]]></ee:set-payload>
+			</ee:message>
+			<ee:variables >
+				<ee:set-variable variableName="variableone" ><![CDATA["4G"]]></ee:set-variable>
+				<ee:set-variable variableName="variabletwo" ><![CDATA["5G"]]></ee:set-variable>
+				<ee:set-variable variableName="variablthree" ><![CDATA["6G"]]></ee:set-variable>
+			</ee:variables>
+		</ee:transform>
+		<flow-ref doc:name="Flow Reference" doc:id="fde8fed2-430b-4be2-9613-337b764f9d82" name="private flow"/>
+		<set-variable value='#["iphone"]' doc:name="Set Variable" doc:id="569600e5-04cc-438d-8d66-5755fb0f9946" variableName="payload"/>
+		<http:request method="GET" doc:name="Request" doc:id="082c269a-9f59-40e3-a739-dc7052cbcc3a" url="https://jsonplaceholder.typicode.com/posts" target="payload"/>
+		<flow-ref doc:name="Flow Reference" doc:id="34ea0a00-0ee7-4b0f-a10f-f6a71b1d713c" name="Sub_Flow"/>
+		<logger level="INFO" doc:name="Logger" doc:id="265f765a-d96c-463b-99a9-1ddb114b9191" message="------off------"/>
+	</flow>
+	<flow name="private flow" doc:id="92a27a35-466c-40f0-b60d-9382f2970e3e" >
+		<logger level="INFO" doc:name="Logger" doc:id="5f883e95-ded5-4446-879b-121e4f083cd0" message="---------p on--------"/>
+		<ee:transform doc:name="Transform Message" doc:id="9d7bb5d0-369e-48d7-9636-321897f8575f">
+			<ee:message>
+				<ee:set-payload><![CDATA[%dw 2.0
+output application/json
+---
+{
+	"message": "iqoo"
+}]]></ee:set-payload>
+			</ee:message>
+			<ee:variables >
+				<ee:set-variable variableName="variablefour" ><![CDATA[400]]></ee:set-variable>
+			</ee:variables>
+		</ee:transform>
+		<logger level="INFO" doc:name="Logger" doc:id="8071a235-3884-4d74-b487-a2a51624b4fe" message="-------p off----------"/>
+	</flow>
+	<sub-flow name="Sub_Flow" doc:id="dd6b299d-9da6-4c76-b501-be5a7acdf9a4" >
+		<logger level="INFO" doc:name="Logger" doc:id="bbdec113-cc6d-4c86-bd12-959d2f57a757" message="------sub on-off--------------"/>
+	</sub-flow>
+</mule>

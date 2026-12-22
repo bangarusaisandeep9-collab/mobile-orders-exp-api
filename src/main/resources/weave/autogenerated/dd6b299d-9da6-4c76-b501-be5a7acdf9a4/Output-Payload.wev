@@ -1,0 +1,4 @@
+%dw 2.0
+
+type auto_dd6b299d_9da6_4c76_b501_be5a7acdf9a4_Output_Payload = {| message: String |}
+
